@@ -20,7 +20,7 @@ Any static host works (Netlify, Vercel, Cloudflare Pages, GitHub Pages). Drag `d
 Custom domain: add the domain in the host's settings, then create the DNS records it shows (usually an A/ALIAS record for the root and a CNAME for `www`). Set `DOMAIN` in `src/lib.py` and rebuild so canonical, Open Graph and sitemap URLs are correct.
 
 ## Contact form
-The form validates input and shows a confirmation, but it does not send anything. Connect it to a service (Formspree, Netlify Forms, your own endpoint) in `src/home.py` and `src/site.js`, then change the confirmation text.
+The form validates input and shows a confirmation, but it does not send anything.Connect it to a service (Formspree, Netlify Forms, your own endpoint) in `src/home.py` and `src/site.js`, then change the confirmation text.
 
 ## Add a new investigation
 Add a function in `src/cases.py` that returns `case_page(...)` with a list of `(id, title, html)` sections, add it to `ALL`, add its entry to `PROJECTS` in `src/lib.py` and a card in `projects()` in `src/home.py`. Put cropped WebP images in `dist/assets/img/`.

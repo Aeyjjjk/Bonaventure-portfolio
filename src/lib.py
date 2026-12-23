@@ -49,9 +49,9 @@ LEGEND = ('<div class="legend" role="note" aria-label="Evidence status key">'
 def esc(s):
     return html.escape(s, quote=True)
 
-SWITCH = [("electrical", "Electrical Engineering", "Electrical"), ("forensics", "Digital Forensics", "Forensics"), ("soc", "SOC Analyst", "SOC")]
+SWITCH = [("soc", "SOC Analyst", "SOC"), ("forensics", "Digital Forensics", "Forensics"), ("electrical", "Electrician", "Electrician")]
 def switcher(cls):
-    b = "".join(f'<button type="button" data-role-btn="{r}" aria-pressed="{"true" if r == "forensics" else "false"}"><span class="l">{full}</span><span class="s">{short}</span></button>' for r, full, short in SWITCH)
+    b = "".join(f'<button type="button" data-role-btn="{r}" aria-pressed="{"true" if r == "soc" else "false"}"><span class="l">{full}</span><span class="s">{short}</span></button>' for r, full, short in SWITCH)
     return f'<div class="{cls}" role="group" aria-label="Choose a profile view">{b}</div>'
 
 THEME_BTN = ('<button class="theme-btn" type="button" aria-label="Switch between dark and light mode" aria-pressed="false">'
@@ -119,12 +119,12 @@ def full_page(title, desc, page, body, prefix="index.html"):
     return (f'<!doctype html>\n<html lang="en"><head><meta charset="utf-8">'
             f'<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">\n'
             f'{head_meta(title, desc, page)}\n{FONTS}\n<style>{CSS}</style></head><body>\n'
-            f'<div class="rr" data-role="forensics">{nav(prefix)}<main id="main">{body}</main>{footer(prefix)}</div>\n<script>{JS}\n{YEAR_JS}</script></body></html>')
+            f'<div class="rr" data-role="soc">{nav(prefix)}<main id="main">{body}</main>{footer(prefix)}</div>\n<script>{JS}\n{YEAR_JS}</script></body></html>')
 
 def fragment_page(title, desc, page, body):
     """The artifact host wraps this in its own skeleton, so no html/head/body tags."""
     return (f'{head_meta(title, desc, page)}\n<meta name="claude:viewport-fit-sides" content="cover">\n{FONTS}\n'
-            f'<style>{CSS}</style>\n<div class="rr" data-role="forensics">{nav("")}<main id="main">{body}</main>{footer("")}</div>\n<script>{JS}\n{YEAR_JS}</script>')
+            f'<style>{CSS}</style>\n<div class="rr" data-role="soc">{nav("")}<main id="main">{body}</main>{footer("")}</div>\n<script>{JS}\n{YEAR_JS}</script>')
 
 # ---------- case-study helpers ----------
 def shot(img, label, cap, alt, w=None):

@@ -80,7 +80,7 @@ function setRole(r,fromUser){
   var pr=$('[data-pagerole]');
   if(fromUser&&pr&&pr.getAttribute('data-pagerole')!==r){location.href='index.html';}
 }
-var init='forensics',pr0=$('[data-pagerole]');
+var init='soc',pr0=$('[data-pagerole]');
 init=ST.get('role')||init;
 if(pr0)init=pr0.getAttribute('data-pagerole');
 setRole(init,false);

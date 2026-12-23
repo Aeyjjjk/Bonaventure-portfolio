@@ -1,7 +1,7 @@
 import json
 from lib import *
 import svgs
-
+ 
 ICON = {
  "disk": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="1"/><path d="M8 20h8M12 16v4"/></svg>',
  "phone": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg>',
@@ -16,7 +16,7 @@ ICON = {
  "wrench": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M14 6a4 4 0 005 5l-9 9a2.500 2.500 0 01-4-4l9-9z"/></svg>',
  "lens": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M16 16l5 5"/></svg>',
 }
-
+ 
 METHOD = [
  ("Identify", "Define the question and the likely sources of evidence: which devices, accounts, applications or cloud services could hold relevant data, and what the scenario allows."),
  ("Preserve", "Protect the evidence before touching it. Keep originals unaltered, record provenance, and work on copies so the original remains available for checking."),
@@ -25,7 +25,7 @@ METHOD = [
  ("Analyse", "Correlate artefacts across tools and sources, separate recovered evidence from interpretation, and test whether more than one artefact supports the same reading."),
  ("Report", "State what was found, how, and with what limits. Keep confirmed findings, potential artefacts and interpretation clearly apart."),
 ]
-
+ 
 SOC_METHOD = [
  ("Triage", "Establish what the artefact is: read email headers and authentication results, or identify a file by hash and detection ratio."),
  ("Analyse", "Inspect structure and behaviour: MIME parts and attachment hashes, PE sections and entropy, and sandbox runs."),
@@ -34,16 +34,16 @@ SOC_METHOD = [
  ("Remediate", "Apply fixes in a repeatable, reversible way: a dry run first, a backup before changes and a tested rollback."),
  ("Verify and report", "Re-scan, confirm the result, and report with confidence levels, scope limits and open items."),
 ]
-
-
+ 
+ 
 def D(roles, inner, tag="div", cls=""):
     c = f' class="{cls}"' if cls else ""
     return f'<{tag} data-for="{roles}"{c}>{inner}</{tag}>'
-
+ 
 def hero():
     def block(r, label, h1, lede, primary, meta):
         return D(r, f'''<p class="label t">{label}</p><h1>{h1}</h1><p class="lede">{lede}</p>
-<div class="cta-row"><a class="btn" href="#investigations">{primary} {ARROW}</a>{cvlinks("btn ghost")}</div>
+<div class="cta-row"><a class="btn" href="#investigations">{primary} {ARROW}</a>{cvlinks("btn ghost")}<a class="btn ghost" href="https://drive.google.com/drive/folders/1sYGRD3-X3Xl5cFujcRH5ZfpghFklEGpX?usp=sharing" target="_blank" rel="noopener">View evidence of my work <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a></div>
 <div class="hero-meta">{meta}</div>''')
     copy = (block("forensics", "Digital Forensics &amp; Cyber Investigations", "Digital evidence.<br><em>Beyond the surface.</em>",
         "Exploring the intersection of digital forensics, cyber investigations and emerging connected technologies through structured investigation and evidence-led research.",
@@ -68,7 +68,7 @@ def hero():
 <span class="tag am" data-for="soc" style="left:6%;top:4%">SOC analyst candidate</span><span class="tag te" data-for="soc" style="right:6%;bottom:4%">Threat &amp; vulnerability</span>
 <span class="tag am" data-for="electrical" style="left:6%;top:4%">Electrical engineer</span><span class="tag te" data-for="electrical" style="right:6%;bottom:4%">High voltage</span>
 </div></div></div></section>'''
-
+ 
 def intro():
     def pill(items):
         return '<div class="pillars">' + "".join(f'<div><span class="label a">{a}</span><b>{b}</b><span>{c}</span></div>' for a, b, c in items) + '</div>'
@@ -91,7 +91,7 @@ def intro():
       + pill([("Transmission", "Lines and sites", "Design and installation of new lines, site surveys and equipment selection."), ("Diagnostics", "Fault finding", "Grounding cables, thermal cameras and fault locators to restore service."),
               ("Reporting", "Technical reports", "Maintenance and repair work documented so others can follow it."), ("Safety", "Compliance", "Regulations followed and protective equipment worn on site.")]))
     return f'<section class="alt" aria-labelledby="intro-h"><div class="wrap">{D("forensics", F, cls="intro")}{D("soc", S, cls="intro")}{D("electrical", E, cls="intro")}</div></section>'
-
+ 
 def projects():
     def card(cls, d, href, ref, title, cat, desc, tools, thumb, big=False):
         t = "".join(f"<span>{x}</span>" for x in tools)
@@ -125,7 +125,7 @@ def projects():
 </div>
 <div class="note-box" style="margin-top:20px"><b>Next step</b>MSc Digital Forensics and Cyber Investigations graduate (Teesside University, Merit), building on an electrical background of fault diagnosis and written technical reporting. Switch to Digital Forensics or SOC Analyst to see that work.</div>'''
     return f'<section id="investigations" aria-labelledby="inv-h"><div class="wrap">{D("forensics", F)}{D("soc", S)}{D("electrical", E)}</div></section>'
-
+ 
 def competencies():
     def grid(items):
         return '<div class="comp">' + "".join(f'<div>{ICON[i]}<h3>{t}</h3><p>{d}</p></div>' for i, t, d in items) + '</div>'
@@ -152,7 +152,7 @@ def competencies():
             + D("forensics", head("Technical competencies", "Each area is backed by an investigation in this portfolio. See Skills for the tools involved.") + F)
             + D("soc", head("Technical competencies", "Each area is backed by one of the three SOC projects. See Skills for the tools involved.") + S)
             + D("electrical", head("Core competencies", "Drawn from work on transmission lines, transformers and installations.") + E) + '</div></section>')
-
+ 
 def method():
     def one(key, title, steps, lead, note):
         tabs = "".join(f'<button type="button" role="tab" aria-selected="false" tabindex="-1"><span class="n">{i+1:02d}</span><b>{t}</b></button>' for i, (t, d) in enumerate(steps))
@@ -166,7 +166,7 @@ def method():
         + one("forensics", "Evidence requires process.", METHOD, "Select a stage to read how it is approached.", "A general investigative framework. It describes the approach across this portfolio, and does not claim that every project followed identical procedures. For example, the Alexa data came from a data access request, so no disk image or hash could be made.")
         + one("soc", "From a raw artefact to a verified outcome.", SOC_METHOD, "Select a stage to read how the three SOC projects were approached.", "A summary of the approach across the three training projects. It does not claim to describe a production SOC workflow.")
         + '</div></section>')
-
+ 
 def about():
     F = ('<div class="open"><p>I am interested in understanding how digital activity can be reconstructed from the traces left across devices, applications and connected environments.</p>'
          '<p>My work explores computer, mobile, browser and IoT forensics, with an emphasis on evidence acquisition, artefact examination and structured investigative analysis.</p>'
@@ -193,7 +193,7 @@ def about():
 <div class="dl">{dl}</div>
 {acad}
 <div class="cta-row"><span style="display:contents">{cvlinks("btn")}</span><a class="btn ghost" href="#contact">Get in touch</a></div></div></div></div></section>'''
-
+ 
 TOOLS = {
  "Computer Forensics": ("Examining disks, registry hives and Windows artefacts.", [
    ("X-Ways Forensics", "Used to add disk images, reconstruct the four-disk RAID set (JBOD/Linear), browse file systems, view hexadecimal and take a refined volume snapshot in the browser investigation."),
@@ -229,8 +229,8 @@ TOOLS = {
    ("Artefact correlation", "Checking that independent artefacts support the same reading."),
    ("Data visualisation", "Charts and timelines produced in Python from the Alexa data.")]),
 }
-
-
+ 
+ 
 TOOLS_SOC = {
  "Threat Intelligence": ("Profiling a ransomware sample.", [
    ("VirusTotal", "Used through its web interface and API v3 (queried from a Python notebook) to retrieve detection ratios, vendor labels, file metadata, sandbox behaviour and crowdsourced rules."),
@@ -256,7 +256,7 @@ TOOLS_SOC = {
    ("Verification", "nginx -v and a curl header check confirmed the running version before the re-scan."),
    ("Scan triage", "Traced the remaining 9.8 result to a different service and recorded it as out of scope.")]),
 }
-
+ 
 TOOLS_EL = {
  "Transmission": ("High-voltage lines and transformers.", [
    ("Line design and installation", "Worked with engineering teams on new high-voltage transmission lines, including material and equipment selection."),
@@ -277,7 +277,7 @@ TOOLS_EL = {
    ("Safety compliance", "Made sure workers followed safety regulations and wore complete protective equipment on site."),
    ("Teamwork", "Worked closely with engineers, contractors and teams.")]),
 }
-
+ 
 def skills():
     def grid(T):
         cats = ""
@@ -290,13 +290,14 @@ def skills():
         + D("forensics", head("Select a tool to see how it was applied in these investigations. No proficiency ratings are claimed.") + grid(TOOLS))
         + D("soc", head("Select a tool to see how it was applied in the SOC projects. No proficiency ratings are claimed.") + grid(TOOLS_SOC))
         + D("electrical", head("Select an item to see where it was used. Drawn from the CV, with no proficiency ratings claimed.") + grid(TOOLS_EL)) + '</div></section>')
-
+ 
 def contact():
     return f'''<section class="alt" id="contact" aria-labelledby="c-h"><div class="wrap"><div class="contact">
 <h2 id="c-h">Have an investigation, research opportunity or technical collaboration in mind?</h2>
 <div class="ways"><dl><div><dt>Email</dt><dd><a href="mailto:ogbonna1.ugwuja@gmail.com">ogbonna1.ugwuja@gmail.com</a></dd></div><div><dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/ogbonna-ugwuja-bonaventure/" target="_blank" rel="noopener">linkedin.com/in/ogbonna-ugwuja-bonaventure</a></dd></div><div><dt>Location</dt><dd>UK</dd></div><div><dt>CV</dt><dd>{cvlinks("", "Download CV (PDF)", False)}</dd></div></dl></div>
 </div></div></section>'''
-
-
+ 
+ 
 def home_body():
     return hero() + intro() + projects() + competencies() + method() + about() + skills() + contact()
+ 

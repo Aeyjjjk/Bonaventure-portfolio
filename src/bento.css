@@ -340,3 +340,12 @@ footer.site .wrap{padding-left:clamp(22px,4vw,44px);padding-right:clamp(22px,4vw
 .dr-all:hover{background:var(--teal);color:var(--on-accent)}
 .dr-foot a{display:inline-flex;align-items:center;min-height:36px}
 @media print{.drawer,.dr-tab,.dr-back,.totop,header.site,.progress{display:none!important}.rr{padding:0!important}body::after{display:none}[data-fold].fold-ready .fold-body{grid-template-rows:1fr!important;visibility:visible!important}}
+
+/* case pages: back button, no footer */
+.backbar{padding-top:14px;padding-bottom:0}
+.backbar.top{max-width:var(--maxw);padding-left:0;padding-right:0;margin-top:6px}
+.backbar.bottom{margin:8px auto 0;padding-bottom:max(40px,env(safe-area-inset-bottom,0px))}
+.backbtn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 22px 0 16px;border-radius:99px;background:var(--card);color:var(--fg);box-shadow:var(--shadow);text-decoration:none;font:700 14px/1.2 var(--f-body);transition:.2s}
+.backbtn:hover{background:var(--teal);color:var(--on-accent);transform:translateX(-3px)}
+.backbtn svg{flex:none}
+@media(max-width:560px){.backbtn{width:100%;justify-content:center}}

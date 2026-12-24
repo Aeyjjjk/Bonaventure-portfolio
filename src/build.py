@@ -19,7 +19,7 @@ body = home.home_body()
 pages = ["index.html"]
 for fn in cases.ALL:
     slug, short, desc, b = fn()
-    (DIST / f"{slug}.html").write_text(full_page(f"{short} | Bonaventure Ugwuja Ogbonna", desc, f"{slug}.html", b))
+    (DIST / f"{slug}.html").write_text(full_page(f"{short} | Bonaventure Ugwuja Ogbonna", desc, f"{slug}.html", b, with_footer=False))
     pages.append(f"{slug}.html")
 
 (DIST / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'

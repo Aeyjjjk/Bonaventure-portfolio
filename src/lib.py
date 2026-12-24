@@ -115,12 +115,12 @@ def head_meta(title, desc, page, og="assets/img/og.png"):
             f'<meta property="og:url" content="{DOMAIN}/{page}"><meta name="twitter:card" content="summary_large_image">'
             f'<link rel="canonical" href="{DOMAIN}/{page}"><meta name="theme-color" content="#F1F2FF">')
 
-def full_page(title, desc, page, body, prefix="index.html"):
+def full_page(title, desc, page, body, prefix="index.html", with_footer=True):
     """A complete HTML document (used for case studies and the hosted index)."""
     return (f'<!doctype html>\n<html lang="en"><head><meta charset="utf-8">'
             f'<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">\n'
             f'{head_meta(title, desc, page)}\n{FONTS}\n<style>{CSS}</style></head><body>\n'
-            f'<div class="rr" data-role="soc">{DRAWER}<div class="pg">{nav(prefix)}<main id="main">{body}</main>{footer(prefix)}</div></div>\n<script>{JS}\n{YEAR_JS}</script></body></html>')
+            f'<div class="rr" data-role="soc">{DRAWER}<div class="pg">{nav(prefix)}<main id="main">{body}</main>{footer(prefix) if with_footer else ""}</div></div>\n<script>{JS}\n{YEAR_JS}</script></body></html>')
 
 def fragment_page(title, desc, page, body):
     """The artifact host wraps this in its own skeleton, so no html/head/body tags."""
@@ -176,11 +176,12 @@ def case_page(slug, title, short, desc, eyebrow, sub, badges, hero_html, section
         secs += (f'<section class="cs-sec" id="{sid}" aria-labelledby="{sid}-h"><header><span class="label t">{i + 1:02d}</span>'
                  f'<h2 id="{sid}-h">{stitle}</h2></header>{shtml}</section>')
     G = GROUPS[role]; prev = G[(idx - 1) % len(G)]; nxt = G[(idx + 1) % len(G)]
-    body = f'''<div data-pagerole="{role}"></div><div class="cs-hero grid-fade"><div class="wrap">
+    back = lambda c: f'<div class="wrap backbar {c}"><a class="backbtn" href="index.html#investigations"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>Back to all {"projects" if role == "soc" else "investigations"}</a></div>'
+    body = f'''<div data-pagerole="{role}"></div>{back("top")}<div class="cs-hero"><div class="wrap">
 <div class="crumbs label"><a href="index.html#investigations">{"Projects" if role == "soc" else "Investigations"}</a><span>/</span><span class="a">{eyebrow}</span></div>
 <div class="cs-hero-grid"><div><h1>{title}</h1><p class="sub">{sub}</p><div class="badge-row">{badges}</div></div><div>{hero_html}</div></div>
 </div></div>
 <div class="wrap cs"><div>{secs}
 <nav class="next" aria-label="Case study navigation"><a href="{prev[0]}"><span class="label">&larr; Previous investigation</span><b>{prev[1]}</b></a><a href="{nxt[0]}"><span class="label">Next investigation &rarr;</span><b>{nxt[1]}</b></a></nav>
-</div></div>'''
+</div></div>{back("bottom")}'''
     return slug, short, desc, body

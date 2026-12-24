@@ -3,6 +3,7 @@ import html, pathlib
 
 SRC = pathlib.Path(__file__).parent
 CSS = (SRC / "site.css").read_text()
+CSS += (SRC / "bento.css").read_text()
 CSS += """
 header.site{top:env(safe-area-inset-top,0px)}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:70;background:var(--bg)}
@@ -10,7 +11,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 JS = (SRC / "site.js").read_text()
 FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com">'
          '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
-         '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">')
+         '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=IBM+Plex+Mono:wght@400;500&display=swap">')
 
 NAME = 'Bonaventure Ugwuja Ogbonna'
 DOMAIN = "https://aeyjjjk.github.io/Bonaventure-portfolio/dist"
@@ -60,21 +61,22 @@ THEME_BTN = ('<button class="theme-btn" type="button" aria-label="Switch between
 
 def nav(prefix, current=None):
     p = prefix
-    lab = lambda a, b, c: (f'<span data-for="forensics">{a}</span><span data-for="soc">{b}</span><span data-for="electrical">{c}</span>')
-    items = [("Home", p + "#top" if p else "#top"), ("About", p + "#about"), (lab("Investigations", "Projects", "Experience"), p + "#investigations"),
-             ("Skills", p + "#skills"), ("Contact", p + "#contact")]
-    li = "".join(f'<li><a href="{h}">{t}</a></li>' for t, h in items)
-    li += f'<li class="rs-m">{switcher("rs rs-menu")}</li>'
-    li += f'<li class="cv-m">{cvlinks("cvl")}</li>'
+    home = p + "#top" if p else "#top"
     return f'''<a class="skip" href="#main">Skip to content</a><div class="progress" aria-hidden="true"></div>
-<header class="site"><div class="wrap nav">
-<a class="brand" href="{p + '#top' if p else '#top'}" aria-label="Home">{MONO}<span data-for="forensics"><b>Digital Forensics</b><i>&amp; Cyber Investigations</i></span><span data-for="soc"><b>SOC Analyst</b><i>Threat &amp; vulnerability</i></span><span data-for="electrical"><b>Electrical Engineering</b><i>High-voltage systems</i></span></a>
-<ul id="navlist">{li}</ul>
+<header class="site"><div class="nav">
+<button class="menu-btn" type="button" aria-expanded="false" aria-controls="drawer" aria-label="Show or hide the section drawer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h16"/></svg></button>
+<a class="brand" href="{home}" aria-label="{NAME}, home"><b>{NAME}</b><i>Portfolio</i></a>
 {switcher("rs rs-head")}
-{cvlinks("btn sm cv")}
 {THEME_BTN}
-<button class="menu-btn" type="button" aria-expanded="false" aria-controls="navlist" aria-label="Menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7h18M3 12h18M3 17h18"/></svg></button>
 </div></header>'''
+
+DRAWER = ('<aside class="drawer" id="drawer" aria-label="Page sections" tabindex="-1">'
+          '<div class="dr-top"><b>On this page</b><button type="button" class="dr-close" aria-label="Hide the drawer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button></div>'
+          '<div class="dr-role"><span class="dr-k">Viewing as</span>' + switcher("rs rs-drawer") + '</div>'
+          '<nav class="dr-nav" aria-label="Sections of this page"></nav>'
+          '<div class="dr-foot"><a href="mailto:ogbonna1.ugwuja@gmail.com">ogbonna1.ugwuja@gmail.com</a></div></aside>'
+          '<div class="dr-back" aria-hidden="true"></div>'
+          '<button type="button" class="dr-tab" aria-controls="drawer" aria-expanded="false" aria-label="Open the section drawer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>')
 
 PROJECTS_F = [
     ("alexa-iot-forensics.html", "Amazon Alexa IoT Forensics"),
@@ -96,13 +98,12 @@ def footer(prefix):
     pl += '<ul data-for="electrical"><li><a href="' + p + '#investigations">Transmission Company of Nigeria</a></li><li><a href="' + p + '#investigations">Vitek Engineering Company</a></li></ul>'
     return f'''<footer class="site"><div class="wrap">
 <div class="foot">
-<div class="about-f"><p class="big">{NAME}</p><p style="color:var(--fg2);margin:8px 0 0">Electrical engineering · Digital forensics · SOC analysis</p>
+<div class="about-f"><p class="big">{NAME}</p><p style="color:var(--fg2);margin:8px 0 0">SOC analysis · Digital forensics · Electrical engineering</p>
 <p style="color:var(--fg2);font-size:14px;margin-top:18px" data-for="forensics soc">Academic and training case studies. Scenarios are simulations built for research and assessment, not live engagements.</p></div>
-<div class="col"><h4>Navigate</h4><ul><li><a href="{p}#about">About</a></li><li><a href="{p}#investigations">Investigations</a></li><li><a href="{p}#skills">Skills</a></li><li><a href="{p}#contact">Contact</a></li></ul></div>
 <div class="col"><h4><span data-for="forensics soc">Investigations</span><span data-for="electrical">Experience</span></h4>{pl}</div>
 <div class="col"><h4>Contact</h4><ul><li><a href="mailto:ogbonna1.ugwuja@gmail.com">ogbonna1.ugwuja@gmail.com</a></li><li><a href="https://www.linkedin.com/in/ogbonna-ugwuja-bonaventure/" target="_blank" rel="noopener">LinkedIn</a></li><li>{cvlinks("cvl")}</li></ul></div>
 </div>
-<div class="foot-bot"><span>&copy; <span class="yr">2026</span> {NAME}</span><em>Investigate. Analyse. Understand.</em></div>
+<div class="foot-bot"><span>&copy; <span class="yr">2026</span> {NAME}</span><em>UK</em></div>
 </div></footer><div class="toast" role="status" aria-live="polite"></div>'''
 
 YEAR_JS = "document.querySelectorAll('.yr').forEach(function(e){e.textContent=new Date().getFullYear()});"
@@ -112,19 +113,19 @@ def head_meta(title, desc, page, og="assets/img/og.png"):
             f'<meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(desc)}">'
             f'<meta property="og:type" content="website"><meta property="og:image" content="{DOMAIN}/{og}">'
             f'<meta property="og:url" content="{DOMAIN}/{page}"><meta name="twitter:card" content="summary_large_image">'
-            f'<link rel="canonical" href="{DOMAIN}/{page}"><meta name="theme-color" content="#0B1020">')
+            f'<link rel="canonical" href="{DOMAIN}/{page}"><meta name="theme-color" content="#F1F2FF">')
 
 def full_page(title, desc, page, body, prefix="index.html"):
     """A complete HTML document (used for case studies and the hosted index)."""
     return (f'<!doctype html>\n<html lang="en"><head><meta charset="utf-8">'
             f'<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">\n'
             f'{head_meta(title, desc, page)}\n{FONTS}\n<style>{CSS}</style></head><body>\n'
-            f'<div class="rr" data-role="soc">{nav(prefix)}<main id="main">{body}</main>{footer(prefix)}</div>\n<script>{JS}\n{YEAR_JS}</script></body></html>')
+            f'<div class="rr" data-role="soc">{DRAWER}<div class="pg">{nav(prefix)}<main id="main">{body}</main>{footer(prefix)}</div></div>\n<script>{JS}\n{YEAR_JS}</script></body></html>')
 
 def fragment_page(title, desc, page, body):
     """The artifact host wraps this in its own skeleton, so no html/head/body tags."""
     return (f'{head_meta(title, desc, page)}\n<meta name="claude:viewport-fit-sides" content="cover">\n{FONTS}\n'
-            f'<style>{CSS}</style>\n<div class="rr" data-role="soc">{nav("")}<main id="main">{body}</main>{footer("")}</div>\n<script>{JS}\n{YEAR_JS}</script>')
+            f'<style>{CSS}</style>\n<div class="rr" data-role="soc">{DRAWER}<div class="pg">{nav("")}<main id="main">{body}</main>{footer("")}</div></div>\n<script>{JS}\n{YEAR_JS}</script>')
 
 # ---------- case-study helpers ----------
 def shot(img, label, cap, alt, w=None):
@@ -179,7 +180,7 @@ def case_page(slug, title, short, desc, eyebrow, sub, badges, hero_html, section
 <div class="crumbs label"><a href="index.html#investigations">Investigations</a><span>/</span><span class="a">{eyebrow}</span></div>
 <div class="cs-hero-grid"><div><h1>{title}</h1><p class="sub">{sub}</p><div class="badge-row">{badges}</div></div><div>{hero_html}</div></div>
 </div></div>
-<div class="wrap cs"><nav class="toc" aria-label="Case study sections"><ol>{toc}</ol></nav><div>{secs}
+<div class="wrap cs"><div>{secs}
 <nav class="next" aria-label="Case study navigation"><a href="{prev[0]}"><span class="label">&larr; Previous investigation</span><b>{prev[1]}</b></a><a href="{nxt[0]}"><span class="label">Next investigation &rarr;</span><b>{nxt[1]}</b></a></nav>
 </div></div>'''
     return slug, short, desc, body

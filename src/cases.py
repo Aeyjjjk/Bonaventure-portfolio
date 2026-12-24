@@ -274,7 +274,7 @@ def darkside():
       '<p>The profile answers three questions a SOC needs answered: what is this file, what does it do, and what should we do about it. It ends with indicators, ATT&amp;CK mappings, a detection rule and six prioritised actions.</p>'
       '<div class="note-box"><b>Training exercise, draft status</b>This is a draft (v1.0, for peer review) written on public-source intelligence. The original carries a TLP:AMBER marking, and this page is a summary. Several items in the original are still marked to complete, and they are listed under Limitations rather than hidden.</div>'))
     S.append(("overview", "Report overview",
-      kv([("Subject", "DarkSide ransomware, 32-bit Windows DLL"), ("Analyst", "The portfolio owner"), ("Report date", "20 November 2026"), ("Status", "v1.0, draft for peer review"),
+      kv([("Subject", "DarkSide ransomware, 32-bit Windows DLL"), ("Analyst", "Bonaventure Ugwuja Ogbonna"), ("Report date", "20 November 2026"), ("Status", "v1.0, draft for peer review"),
           ("Sample identity", "SHA-256 156335b9…0090673 (public hash); 55,810 bytes; imphash 6c8408bb…e68763"),
           ("Sources", "VirusTotal GUI and API v3 metadata, CISA/FBI advisory AA21-131A, and published reports from Trend Micro, Mandiant, Sophos, Qualys and others")])
       + stats([("54/62", "engines detect the file", "am"), ("5", "independent YARA rules match", "te"), ("15", "ATT&CK technique rows mapped", ""), ("6", "prioritised recommendations", "")])))

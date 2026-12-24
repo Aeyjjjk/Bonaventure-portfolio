@@ -86,20 +86,21 @@ CVS["soc-analyst"] = doc(
  '<div class="page"><section><h2>Projects &amp; practical experience</h2>' + SOC_PR + '</section><section><h2>Education</h2>' + EDU_MSC + '<div class="sub">Modules: Advanced Forensic Computing; Advanced Mobile Forensics; Advanced Internet Forensics; Data Protection Ethics and Law; Coding for Intelligence Analysts (Python)</div>' + EDU_BENG + '</section>' + foot(2, 2) + '</div>')
 CVS["electrical-engineering"] = doc(
  '<div class="page">' + top("Electrical Engineering · High-voltage Systems") +
- '<section><h2>Career objective</h2><p>Meticulous electrical engineer with over three years of experience in high-voltage electrical systems, seeking to expand technical expertise and gain international experience in problem-solving in an electrician role. Committed to high-quality work while ensuring safety and compliance with regulations. Also an MSc graduate in Digital Forensics and Cyber Investigations.</p></section>'
+ '<section><h2>Career objective</h2><p>Meticulous electrical engineer with over four years of experience in electrical engineering, including high-voltage transmission, seeking to expand technical expertise and gain international experience in problem-solving in an electrician role. Committed to high-quality work while ensuring safety and compliance with regulations. Also an MSc graduate in Digital Forensics and Cyber Investigations.</p></section>'
  + EL_EXP + foot(1, 2) + '</div>'
  '<div class="page">' + EL_SKILLS + '<section><h2>Education</h2>' + EDU_BENG.replace(' style="margin-top:6px"', '') + EDU_MSC + '</section>' + MEM + foot(2, 2) + '</div>')
 
 OG = """<!doctype html><html><head><meta charset="utf-8"><style>
-body{margin:0;width:1200px;height:630px;background:#0B1020;color:#F4F5F7;font-family:Inter,sans-serif;position:relative;overflow:hidden}
-.g{position:absolute;inset:0;background-image:linear-gradient(#1D2B40 1px,transparent 1px),linear-gradient(90deg,#1D2B40 1px,transparent 1px);background-size:56px 56px;opacity:.7}
-.c{position:absolute;left:72px;right:72px;top:72px;bottom:72px;border:1px solid #26344B}
-h1{position:absolute;left:112px;top:190px;margin:0;font:700 88px/0.98 Inter,sans-serif;letter-spacing:-.03em;text-transform:uppercase}
-h1 em{font-style:normal;color:#27C6B0}
-.l{position:absolute;left:112px;top:120px;font:500 20px 'DejaVu Sans Mono',monospace;letter-spacing:.16em;color:#27C6B0;text-transform:uppercase}
-.f{position:absolute;left:112px;bottom:112px;font:500 22px 'DejaVu Sans Mono',monospace;color:#F0A45D;letter-spacing:.1em}
-</style></head><body><div class="g"></div><div class="c"></div><div class="l">Digital Forensics &amp; Cyber Investigations</div>
-<h1>Digital evidence.<br><em>Beyond the surface.</em></h1><div class="f">Investigate. Analyse. Understand.</div></body></html>"""
+body{margin:0;width:1200px;height:630px;background:#F1F2FF;color:#1B1C45;font-family:'DM Sans',Inter,sans-serif;position:relative;overflow:hidden}
+.b{position:absolute;inset:0;background:radial-gradient(700px 420px at 8% 0,#DCD6FF,transparent 62%),radial-gradient(640px 420px at 100% 20%,#FFE1D6,transparent 58%)}
+.card{position:absolute;left:48px;top:48px;right:48px;bottom:48px;background:#fff;border-radius:44px;box-shadow:0 14px 44px rgba(60,60,140,.12)}
+.chip{position:absolute;left:96px;top:92px;background:#ECE9FF;color:#5B4BD6;font:700 22px 'DM Sans',Inter,sans-serif;padding:12px 22px;border-radius:99px}
+h1{position:absolute;left:96px;top:160px;margin:0;font:700 112px/0.98 'DM Sans',Inter,sans-serif;letter-spacing:-.045em}
+h1 em{font-style:normal;color:#6C5CE7}
+.f{position:absolute;left:96px;bottom:92px;font:600 28px 'DM Sans',Inter,sans-serif;color:#565A8C}
+.dot{position:absolute;right:96px;bottom:92px;width:120px;height:120px;border-radius:50%;background:linear-gradient(160deg,#6C5CE7,#FF6B4A)}
+</style></head><body><div class="b"></div><div class="card"></div><div class="chip">SOC Analyst</div>
+<h1>Detect. Triage.<br><em>Respond.</em></h1><div class="f">Bonaventure Ugwuja Ogbonna</div><div class="dot"></div></body></html>"""
 
 (OUT / "downloads").mkdir(parents=True, exist_ok=True)
 with sync_playwright() as p:

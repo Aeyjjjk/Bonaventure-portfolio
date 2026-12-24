@@ -9,9 +9,9 @@ ROOT = pathlib.Path(__file__).parent.parent
 DIST = ROOT / "dist"
 DIST.mkdir(exist_ok=True)
 
-T_HOME = "Digital Forensics & Cyber Investigations Portfolio"
-D_HOME = ("Digital forensics portfolio: computer, Windows, mobile, browser, IoT and cloud investigations using Magnet AXIOM, "
-          "Cellebrite, X-Ways and Python. Academic forensic case studies.")
+T_HOME = "Bonaventure Ugwuja Ogbonna | SOC Analyst Portfolio"
+D_HOME = ("SOC analyst portfolio: DarkSide threat profile, phishing and invoice-fraud analysis, and nginx vulnerability remediation with Ansible. "
+          "Also digital forensics (MSc, Teesside) and electrical engineering views.")
 body = home.home_body()
 (DIST / "index.html").write_text(full_page(T_HOME, D_HOME, "index.html", body, prefix=""))
 (ROOT / "artifact_index.html").write_text(fragment_page(T_HOME, D_HOME, "index.html", body))
@@ -19,7 +19,7 @@ body = home.home_body()
 pages = ["index.html"]
 for fn in cases.ALL:
     slug, short, desc, b = fn()
-    (DIST / f"{slug}.html").write_text(full_page(f"{short} | Digital Forensics Portfolio", desc, f"{slug}.html", b))
+    (DIST / f"{slug}.html").write_text(full_page(f"{short} | Bonaventure Ugwuja Ogbonna", desc, f"{slug}.html", b))
     pages.append(f"{slug}.html")
 
 (DIST / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'

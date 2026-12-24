@@ -52,8 +52,8 @@ def hero():
         "Threat profiling, phishing analysis and vulnerability remediation, written up with evidence, confidence levels and clear next steps.",
         "Explore projects", "<span><b>03</b> projects</span><span>ATT&amp;CK · YARA · OpenVAS · Ansible</span><span>Training exercises</span>")
       + block("electrical", "Electrical Engineering · High-voltage systems", "Power systems.<br><em>Built safely.</em>",
-        "Electrical engineer with over three years in high-voltage transmission: design and installation, fault diagnosis, technical reporting and safety compliance.",
-        "See experience", "<span><b>3+</b> years in high voltage</span><span><b>02</b> employers</span><span>BEng Electrical/Electronics</span>"))
+        "Electrical engineer with over four years in electrical engineering, including high-voltage transmission: design and installation, fault diagnosis, technical reporting and safety compliance.",
+        "See experience", "<span><b>4+</b> years in electrical work</span><span><b>02</b> employers</span><span>BEng Electrical/Electronics</span>"))
     sil = '<svg class="sil" viewBox="0 0 120 150" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="60" cy="52" r="24"/><path d="M14 148c2-36 22-56 46-56s44 20 46 56"/></svg>'
     return f'''<section class="hero" id="top" data-nav="Home" aria-labelledby="h1" style="padding-block:clamp(40px,6vw,88px)"><div class="wrap hero-grid">
 <div class="hero-copy">
@@ -85,7 +85,7 @@ def intro():
       + pill([("Intelligence", "Threat profiling", "Classification, lifecycle, indicators and ATT&amp;CK for a DarkSide DLL."), ("Email", "Phishing triage", "Headers, SPF, DKIM and DMARC, links, tracking pixel and attachment."),
               ("Vulnerabilities", "Patch and verify", "OpenVAS baseline, Ansible upgrade, rollback and re-scan."), ("Detection", "Rules and hunts", "A structural YARA rule and hunting ideas tied to observed behaviour.")]))
     E = ('<h2>Safe, reliable high-voltage systems.</h2>'
-      '<div class="body"><p>Over three years of work on high-voltage transmission lines and transformers, from planning and installation to fault diagnosis and routine inspection.</p>'
+      '<div class="body"><p>Over four years of electrical work, including high-voltage transmission lines and transformers, from planning and installation to fault diagnosis and routine inspection.</p>'
       '<p>Earlier work with a contractor and senior engineers covered electrical installations and residential wiring, including hands-on experience with a 500 kVA transformer.</p>'
       '<p>Across both roles the emphasis was the same: work that meets the project need, follows safety regulations and is documented clearly.</p></div>'
       + pill([("Transmission", "Lines and sites", "Design and installation of new lines, site surveys and equipment selection."), ("Diagnostics", "Fault finding", "Grounding cables, thermal cameras and fault locators to restore service."),
@@ -174,7 +174,7 @@ def about():
     S = ('<div class="open"><p>I approach security analysis the way I approach fault-finding: establish what is actually happening, check it against a second source, and write it down so someone else can follow.</p>'
          '<p>My SOC-focused work so far covers threat intelligence, phishing triage and vulnerability remediation, all as training exercises, each with confidence levels and open items stated.</p>'
          '<p>I am an MSc Digital Forensics and Cyber Investigations graduate, currently completing a SOC simulation with Amdari that covers Windows, macOS and Linux log analysis in Splunk and alert investigation. My engineering background in fault diagnosis on live transmission systems supports a methodical, root-cause approach.</p></div>')
-    E = ('<div class="open"><p>I am a meticulous electrical engineer with over three years of experience in high-voltage electrical systems, committed to high-quality work that is safe and meets regulations.</p>'
+    E = ('<div class="open"><p>I am a meticulous electrical engineer with over four years of experience in electrical engineering, including high-voltage systems, committed to high-quality work that is safe and meets regulations.</p>'
          '<p>I want to expand my technical expertise and gain international experience in problem-solving as an electrician or engineer.</p>'
          '<p>Alongside this I have completed an MSc in digital forensics and cyber investigation, which is covered in the other views of this portfolio.</p></div>')
     cell = lambda r, h, li: f'<div data-for="{r}"><h4>{h}</h4><ul>' + "".join(f"<li>{x}</li>" for x in li) + '</ul></div>'

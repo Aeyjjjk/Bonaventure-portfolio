@@ -289,4 +289,33 @@ addEventListener('scroll',function(){if(!draf)draf=requestAnimationFrame(dspy);}
 var _sr2=setRole;setRole=function(r,u){_sr2(r,u);dcur=-1;buildDrawer();};
 buildDrawer();
 addEventListener('load',function(){dcur=-1;buildDrawer();});
+
+/* focus: move into the drawer when it opens on phones; hint for sideways-scrolling tables and diagrams */
+if(drawer&&mbtn){
+  var _sd=setDrawer;setDrawer=function(o,s){_sd(o,s);if(o&&!isWide()){setTimeout(function(){drawer.focus({preventScroll:true});},60);}};
+}
+$$('.dscroll,.tbl').forEach(function(el){
+  var h=document.createElement('p');h.className='scrollhint';h.textContent='Swipe sideways to see the whole '+(el.classList.contains('tbl')?'table':'diagram')+' \u2192';
+  el.parentNode.insertBefore(h,el);
+  function chk(){h.classList.toggle('on',el.scrollWidth>el.clientWidth+4&&el.scrollLeft<4);}
+  el.addEventListener('scroll',chk,{passive:true});addEventListener('resize',chk);chk();addEventListener('load',chk);
+});
+/* back to top */
+var tt2=document.createElement('button');tt2.type='button';tt2.className='totop';tt2.setAttribute('aria-label','Back to top');
+tt2.innerHTML='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg>';
+document.body.appendChild(tt2);
+tt2.addEventListener('click',function(){scrollTo({top:0,behavior:reduce?'auto':'smooth'});});
+addEventListener('scroll',function(){tt2.classList.toggle('show',scrollY>900);},{passive:true});
+/* expand / collapse every section */
+var dfoot=$('.dr-foot'),allf=$$('[data-fold]');
+if(dfoot&&allf.length){
+  var ab=document.createElement('button');ab.type='button';ab.className='dr-all';ab.textContent='Expand all sections';
+  dfoot.parentNode.insertBefore(ab,dfoot);
+  ab.addEventListener('click',function(){
+    var open=ab.getAttribute('data-open')!=='1';
+    allf.forEach(function(s){s.classList.add('noanim');s.classList.toggle('open',open);s.setAttribute('data-manual','1');$$('.fold-btn',s).forEach(function(x){x.setAttribute('aria-expanded',open);});setTimeout(function(){s.classList.remove('noanim');},80);});
+    ab.setAttribute('data-open',open?'1':'0');ab.textContent=open?'Collapse all sections':'Expand all sections';
+    setTimeout(function(){dcur=-1;buildDrawer();},120);
+  });
+}
 })();

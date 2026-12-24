@@ -485,7 +485,7 @@ h1,h2,h3{overflow-wrap:anywhere}
   --maxw:1180px; --r:28px; --r2:18px; --dw:296px;
   /* SOC: violet + coral */
   --bg:#F1F2FF; --bg2:#E8EAFF; --card:#FFFFFF; --fg:#1B1C45; --fg2:#565A8C;
-  --teal:#5B4BD6; --amber:#E8512F; --line:#DADDF7; --grid:#E3E5FA;
+  --teal:#5B4BD6; --amber:#C23A19; --line:#DADDF7; --grid:#E3E5FA;
   --on-accent:#FFFFFF; --hdr:rgba(255,255,255,.92); --tagbg:rgba(255,255,255,.92);
   --hyp:#5b3fc4; --hyp-b:#8a73e0; --link-h:#3c2fb0;
   --g1:#6C5CE7; --g2:#FF6B4A; --tint:#ECE9FF; --tint2:#FFE7E0;
@@ -494,13 +494,13 @@ h1,h2,h3{overflow-wrap:anywhere}
   color-scheme:light;
 }
 :root[data-role="forensics"]{
-  --bg:#ECF8F6; --bg2:#DDF1EE; --fg:#0D2C2B; --fg2:#3F6967; --teal:#0B8577; --amber:#C77712; --line:#CBE6E2; --grid:#D5ECE8;
+  --bg:#ECF8F6; --bg2:#DDF1EE; --fg:#0D2C2B; --fg2:#3F6967; --teal:#0A7569; --amber:#9E5A00; --line:#CBE6E2; --grid:#D5ECE8;
   --hyp:#2f6fb5; --hyp-b:#6aa0d8; --link-h:#065e54;
   --g1:#14B8A6; --g2:#2E7CF6; --tint:#D7F3EE; --tint2:#FDEBCB;
   --shadow:0 10px 34px rgba(14,110,100,.12); --blob1:#BDEBE4; --blob2:#FFE8BE;
 }
 :root[data-role="electrical"]{
-  --bg:#FFF6E6; --bg2:#FDEBCB; --fg:#2B2008; --fg2:#7A6232; --teal:#C2570C; --amber:#1F5FD1; --line:#F1DDB6; --grid:#F6E6C6;
+  --bg:#FFF6E6; --bg2:#FDEBCB; --fg:#2B2008; --fg2:#7A6232; --teal:#AE4C07; --amber:#1F5FD1; --line:#F1DDB6; --grid:#F6E6C6;
   --hyp:#1F5FD1; --hyp-b:#6c9be8; --link-h:#8f3f06;
   --g1:#F59E0B; --g2:#EF4444; --tint:#FFE9C2; --tint2:#DCE8FF;
   --shadow:0 10px 34px rgba(160,100,10,.13); --blob1:#FFE0A8; --blob2:#FFD3C8;
@@ -799,6 +799,23 @@ pre.code,.mono,code{font-family:var(--f-code)}
 footer.site{padding-left:var(--gut);padding-right:var(--gutr)}
 footer.site .wrap{padding-left:clamp(22px,4vw,44px);padding-right:clamp(22px,4vw,44px)}
 @media(max-width:900px){.foot{column-gap:0;row-gap:24px}}
+
+/* ---- audit fixes ---- */
+.brand{align-items:flex-start;text-align:left;min-height:44px;justify-content:center}
+.foot li a,.foot-bot a{display:inline-flex;align-items:center;min-height:36px}
+@media(max-width:900px){.foot li a,.foot .cvl{min-height:44px}.foot ul{gap:0}}
+.fold-in{padding:14px 20px 44px;margin:-14px -20px 0}
+.scrollhint{display:none;font:600 12px/1.3 var(--f-body);color:var(--fg2);margin:-8px 0 14px;align-items:center;gap:6px}
+.scrollhint.on{display:flex}
+@media(min-width:1100px){.scrollhint{display:none!important}}
+.totop{position:fixed;z-index:60;right:max(16px,env(safe-area-inset-right,0px));bottom:max(16px,env(safe-area-inset-bottom,0px));width:48px;height:48px;border-radius:50%;border:0;
+  background:var(--fg);color:var(--bg);display:grid;place-items:center;cursor:pointer;box-shadow:0 10px 26px rgba(0,0,0,.25);opacity:0;visibility:hidden;transform:translateY(10px);transition:.25s}
+.totop.show{opacity:1;visibility:visible;transform:none}
+.totop:hover{background:var(--teal);color:var(--on-accent)}
+.dr-all{display:flex;width:100%;align-items:center;justify-content:center;gap:8px;min-height:44px;margin-bottom:10px;border:0;border-radius:99px;background:var(--tint);color:var(--teal);font:700 13px/1 var(--f-body);cursor:pointer}
+.dr-all:hover{background:var(--teal);color:var(--on-accent)}
+.dr-foot a{display:inline-flex;align-items:center;min-height:36px}
+@media print{.drawer,.dr-tab,.dr-back,.totop,header.site,.progress{display:none!important}.rr{padding:0!important}body::after{display:none}[data-fold].fold-ready .fold-body{grid-template-rows:1fr!important;visibility:visible!important}}
 
 header.site{top:env(safe-area-inset-top,0px)}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:70;background:var(--bg)}
@@ -1115,6 +1132,35 @@ addEventListener('scroll',function(){if(!draf)draf=requestAnimationFrame(dspy);}
 var _sr2=setRole;setRole=function(r,u){_sr2(r,u);dcur=-1;buildDrawer();};
 buildDrawer();
 addEventListener('load',function(){dcur=-1;buildDrawer();});
+
+/* focus: move into the drawer when it opens on phones; hint for sideways-scrolling tables and diagrams */
+if(drawer&&mbtn){
+  var _sd=setDrawer;setDrawer=function(o,s){_sd(o,s);if(o&&!isWide()){setTimeout(function(){drawer.focus({preventScroll:true});},60);}};
+}
+$$('.dscroll,.tbl').forEach(function(el){
+  var h=document.createElement('p');h.className='scrollhint';h.textContent='Swipe sideways to see the whole '+(el.classList.contains('tbl')?'table':'diagram')+' \u2192';
+  el.parentNode.insertBefore(h,el);
+  function chk(){h.classList.toggle('on',el.scrollWidth>el.clientWidth+4&&el.scrollLeft<4);}
+  el.addEventListener('scroll',chk,{passive:true});addEventListener('resize',chk);chk();addEventListener('load',chk);
+});
+/* back to top */
+var tt2=document.createElement('button');tt2.type='button';tt2.className='totop';tt2.setAttribute('aria-label','Back to top');
+tt2.innerHTML='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg>';
+document.body.appendChild(tt2);
+tt2.addEventListener('click',function(){scrollTo({top:0,behavior:reduce?'auto':'smooth'});});
+addEventListener('scroll',function(){tt2.classList.toggle('show',scrollY>900);},{passive:true});
+/* expand / collapse every section */
+var dfoot=$('.dr-foot'),allf=$$('[data-fold]');
+if(dfoot&&allf.length){
+  var ab=document.createElement('button');ab.type='button';ab.className='dr-all';ab.textContent='Expand all sections';
+  dfoot.parentNode.insertBefore(ab,dfoot);
+  ab.addEventListener('click',function(){
+    var open=ab.getAttribute('data-open')!=='1';
+    allf.forEach(function(s){s.classList.add('noanim');s.classList.toggle('open',open);s.setAttribute('data-manual','1');$$('.fold-btn',s).forEach(function(x){x.setAttribute('aria-expanded',open);});setTimeout(function(){s.classList.remove('noanim');},80);});
+    ab.setAttribute('data-open',open?'1':'0');ab.textContent=open?'Collapse all sections':'Expand all sections';
+    setTimeout(function(){dcur=-1;buildDrawer();},120);
+  });
+}
 })();
 
 document.querySelectorAll('.yr').forEach(function(e){e.textContent=new Date().getFullYear()});</script></body></html>

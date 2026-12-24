@@ -177,7 +177,7 @@ def case_page(slug, title, short, desc, eyebrow, sub, badges, hero_html, section
                  f'<h2 id="{sid}-h">{stitle}</h2></header>{shtml}</section>')
     G = GROUPS[role]; prev = G[(idx - 1) % len(G)]; nxt = G[(idx + 1) % len(G)]
     body = f'''<div data-pagerole="{role}"></div><div class="cs-hero grid-fade"><div class="wrap">
-<div class="crumbs label"><a href="index.html#investigations">Investigations</a><span>/</span><span class="a">{eyebrow}</span></div>
+<div class="crumbs label"><a href="index.html#investigations">{"Projects" if role == "soc" else "Investigations"}</a><span>/</span><span class="a">{eyebrow}</span></div>
 <div class="cs-hero-grid"><div><h1>{title}</h1><p class="sub">{sub}</p><div class="badge-row">{badges}</div></div><div>{hero_html}</div></div>
 </div></div>
 <div class="wrap cs"><div>{secs}

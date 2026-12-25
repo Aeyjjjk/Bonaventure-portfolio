@@ -333,7 +333,7 @@ function dspy(){
     dsecs.forEach(function(q,i){q.d.classList.toggle('on',i===cur);
       if(q.ul&&q.x&&!q.x.dataset.user){var open=i===cur;q.ul.hidden=!open;q.x.setAttribute('aria-expanded',open);}});
     dcur=cur;
-    var on=$('.dr-sec.on',dnav);if(on&&dnav.scrollHeight>dnav.clientHeight){var r=on.getBoundingClientRect(),nr=dnav.getBoundingClientRect();if(r.top<nr.top||r.bottom>nr.bottom)dnav.scrollTop+=r.top-nr.top-40;}
+    var on=$('.dr-sec.on',dnav);if(on&&dnav.scrollHeight>dnav.clientHeight){var r=on.getBoundingClientRect(),nr=dnav.getBoundingClientRect();if(r.top<nr.top||r.bottom>nr.bottom)dnav.scrollTo({top:dnav.scrollTop+r.top-nr.top-40,behavior:reduce?'auto':'smooth'});}
   }
   var sc=-1,st0=-1e9;o.subs.forEach(function(h,i){var t=h.getBoundingClientRect().top;if(t<=y&&t>st0+4){sc=i;st0=t;}});
   o.sa.forEach(function(a,i){a.classList.toggle('on',i===sc);});

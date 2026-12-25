@@ -193,7 +193,7 @@ def about():
         + '<div><h4>Location</h4><ul><li>UK</li></ul></div>')
     acad = ('<p data-for="forensics soc">The case studies here were completed as academic or training work. They are presented as research and assessment exercises with simulated scenarios.</p>')
     return f'''<section class="alt" id="about" data-fold aria-labelledby="ab-h"><div class="wrap"><div class="sec-head"><span class="label t">About</span><h2 id="ab-h">{D("forensics", "How digital activities leave traces.", "span")}{D("soc", "Evidence first, then the call.", "span")}{D("electrical", "Engineering that keeps the lights on.", "span")}</h2></div>
-<div class="about"><div class="portrait"><div class="frame"><span class="sil-w"><svg class="sil" viewBox="0 0 120 150" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="60" cy="52" r="24"/><path d="M14 148c2-36 22-56 46-56s44 20 46 56"/></svg></span><img class="pimg" data-for="electrical" src="assets/img/profile-electrical.webp" alt="Portrait of {NAME}" width="800" height="1000" loading="lazy" decoding="async" hidden></div></div>
+<div class="about"><div class="portrait"><div class="frame"><span class="sil-w"><svg class="sil" viewBox="0 0 120 150" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="60" cy="52" r="24"/><path d="M14 148c2-36 22-56 46-56s44 20 46 56"/></svg></span><img class="pimg" src="assets/img/profile-about.webp" alt="Portrait of {NAME}" width="800" height="1000" decoding="async" hidden></div></div>
 <div class="about-copy">{D("forensics", F)}{D("soc", S)}{D("electrical", E)}
 <div class="dl">{dl}</div>
 {acad}

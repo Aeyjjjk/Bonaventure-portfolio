@@ -1165,7 +1165,14 @@ if(folds.length){
       settle(t,(far||reduce)?250:800);
     }
   });
-  if(location.hash)jump(location.hash.slice(1));
+  function goHash(smooth){
+    var id=decodeURIComponent((location.hash||'').slice(1)),t=id&&document.getElementById(id);if(!t)return;
+    jump(id);
+    t.scrollIntoView({behavior:(smooth&&!reduce)?'smooth':'instant',block:'start'});
+    settle(t,smooth?800:250);
+  }
+  if(location.hash){jump(location.hash.slice(1));addEventListener('load',function(){goHash(false);});}
+  addEventListener('hashchange',function(){goHash(true);});
   /* a refresh returns to the exact place: remember the section and the offset inside it */
   var psecs=$$('#main > section'),pt=0;
   try{history.scrollRestoration='manual';}catch(e){}

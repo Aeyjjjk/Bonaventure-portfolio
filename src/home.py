@@ -40,10 +40,16 @@ def D(roles, inner, tag="div", cls=""):
     c = f' class="{cls}"' if cls else ""
     return f'<{tag} data-for="{roles}"{c}>{inner}</{tag}>'
 
+DRIVE = {
+    'soc': 'https://drive.google.com/drive/folders/1es_8Gq3DdLP2CllL3u2wfKsp99BEVrcq?usp=sharing',
+    'electrical': 'https://drive.google.com/drive/folders/1WQQmjrQ3V8rivgIPUHnjOnxyInqXu6IU?usp=sharing',
+    'forensics': 'https://drive.google.com/drive/folders/1sYGRD3-X3Xl5cFujcRH5ZfpghFklEGpX?usp=sharing',
+}
+
 def hero():
     def block(r, label, h1, lede, primary, meta):
         return D(r, f'''<p class="label t">{label}</p><h1>{h1}</h1><p class="lede">{lede}</p>
-<div class="cta-row"><a class="btn" href="#investigations">{primary} {ARROW}</a>{cvlinks("btn ghost")}<a class="btn ghost" href="https://drive.google.com/drive/folders/1sYGRD3-X3Xl5cFujcRH5ZfpghFklEGpX?usp=sharing" target="_blank" rel="noopener">View evidence of my work <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a></div>
+<div class="cta-row"><a class="btn" href="#investigations">{primary} {ARROW}</a>{cvlinks("btn ghost")}<a class="btn ghost" href="{DRIVE.get(r, DRIVE['forensics'])}" target="_blank" rel="noopener">View evidence of my work <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a></div>
 <div class="hero-meta">{meta}</div>''')
     copy = (block("forensics", "Digital Forensics &amp; Cyber Investigations", "Digital evidence.<br><em>Beyond the surface.</em>",
         "Exploring the intersection of digital forensics, cyber investigations and emerging connected technologies through structured investigation and evidence-led research.",

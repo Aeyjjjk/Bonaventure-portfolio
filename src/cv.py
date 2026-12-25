@@ -81,7 +81,7 @@ SOC_PR = (_p("Splunk SOC log analysis pipeline · Kestrel Logistics", "Amdari Cy
  + _p("Browser forensic investigation", "Advanced Internet Forensics", ["Simulated incognito and normal browsing on a Windows 10 VM; analysed cache, SQLite history, cookies and LNK files, and imaged the disk with FTK Imager and X-Ways to reconstruct a user activity timeline."])
  + _p("RAID reconstruction and registry forensics", "Advanced Forensic Computing", ["Reconstructed a RAID 0 array and found evidence of fraudulent eBay transactions; extracted and decrypted NTLM password hashes and examined registry and email client artefacts."]))
 CVS["soc-analyst"] = doc(
- '<div class="page">' + top("MSc Digital Forensics &amp; Cyber Investigations Graduate | SOC Analyst Candidate") +
+ '<div class="page">' + top("MSc Digital Forensics &amp; Cyber Investigations Graduate | SOC Analyst") +
  '<section><h2>Professional summary</h2><p>' + SOC_SUM + '</p></section>' + SOC_SK + foot(1, 2) + '</div>'
  '<div class="page"><section><h2>Projects &amp; practical experience</h2>' + SOC_PR + '</section><section><h2>Education</h2>' + EDU_MSC + '<div class="sub">Modules: Advanced Forensic Computing; Advanced Mobile Forensics; Advanced Internet Forensics; Data Protection Ethics and Law; Coding for Intelligence Analysts (Python)</div>' + EDU_BENG + '</section>' + foot(2, 2) + '</div>')
 CVS["electrical-engineering"] = doc(

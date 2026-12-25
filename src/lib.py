@@ -1,4 +1,5 @@
 """Shared layout, helpers and SVG illustrations for the portfolio build."""
+import datetime
 import html, pathlib
 
 SRC = pathlib.Path(__file__).parent
@@ -96,14 +97,18 @@ def footer(prefix):
     p = prefix
     pl = "".join(f'<ul data-for="{r}">' + "".join(f'<li><a href="{h}">{t}</a></li>' for h, t in g) + '</ul>' for r, g in GROUPS.items())
     pl += '<ul data-for="electrical"><li><a href="' + p + '#investigations">Transmission Company of Nigeria</a></li><li><a href="' + p + '#investigations">Vitek Engineering Company</a></li></ul>'
-    return f'''<footer class="site"><div class="wrap">
+    year = datetime.date.today().year
+    return f'''<footer class="site" id="contact" data-nav="Contact"><div class="wrap">
+<div class="foot-cta">
+<h2 id="c-h">Have an investigation, research opportunity or technical collaboration in mind?</h2>
+<dl><div><dt>Email</dt><dd><a href="mailto:ogbonna1.ugwuja@gmail.com">ogbonna1.ugwuja@gmail.com</a></dd></div><div><dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/ogbonna-ugwuja-bonaventure/" target="_blank" rel="noopener">linkedin.com/in/ogbonna-ugwuja-bonaventure</a></dd></div><div><dt>Location</dt><dd>UK</dd></div><div><dt>CV</dt><dd>{cvlinks("cvl", "Download CV (PDF)", False)}</dd></div></dl>
+</div>
 <div class="foot">
 <div class="about-f"><p class="big">{NAME}</p><p style="color:var(--fg2);margin:8px 0 0">SOC analysis · Digital forensics · Electrical engineering</p>
 <p style="color:var(--fg2);font-size:14px;margin-top:18px" data-for="forensics soc">Academic and training case studies. Scenarios are simulations built for research and assessment, not live engagements.</p></div>
 <div class="col"><h4><span data-for="forensics soc">Investigations</span><span data-for="electrical">Experience</span></h4>{pl}</div>
-<div class="col"><h4>Contact</h4><ul><li><a href="mailto:ogbonna1.ugwuja@gmail.com">ogbonna1.ugwuja@gmail.com</a></li><li><a href="https://www.linkedin.com/in/ogbonna-ugwuja-bonaventure/" target="_blank" rel="noopener">LinkedIn</a></li><li>{cvlinks("cvl")}</li></ul></div>
 </div>
-<div class="foot-bot"><span>&copy; <span class="yr">2026</span> {NAME}</span><em>UK</em></div>
+<div class="foot-bot"><span>&copy; <span class="yr">{year}</span> {NAME}</span></div>
 </div></footer><div class="toast" role="status" aria-live="polite"></div>'''
 
 YEAR_JS = "document.querySelectorAll('.yr').forEach(function(e){e.textContent=new Date().getFullYear()});"

@@ -51,9 +51,9 @@ def hero():
       + block("soc", "SOC Analyst · Threat intelligence &amp; vulnerability management", "Detect. Triage.<br><em>Respond.</em>",
         "Threat profiling, phishing analysis and vulnerability remediation, written up with evidence, confidence levels and clear next steps.",
         "Explore projects", "<span><b>03</b> projects</span><span>ATT&amp;CK · YARA · OpenVAS · Ansible</span><span>Training exercises</span>")
-      + block("electrical", "Electrical Engineering · High-voltage systems", "Power systems.<br><em>Built safely.</em>",
-        "Electrical engineer with over four years in electrical engineering, including high-voltage transmission: design and installation, fault diagnosis, technical reporting and safety compliance.",
-        "See experience", "<span><b>4+</b> years in electrical work</span><span><b>02</b> employers</span><span>BEng Electrical/Electronics</span>"))
+      + block("electrical", "Electrical Engineer", "Power systems.<br><em>Built safely.</em>",
+        "Over four years of experience, including high-voltage transmission: design and installation, fault diagnosis, technical reporting and safety compliance.",
+        "See experience", "<span><b>4+</b> years of experience</span><span><b>02</b> employers</span><span>BEng Electrical/Electronics</span>"))
     sil = '<svg class="sil" viewBox="0 0 120 150" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="60" cy="52" r="24"/><path d="M14 148c2-36 22-56 46-56s44 20 46 56"/></svg>'
     return f'''<section class="hero" id="top" data-nav="Home" aria-labelledby="h1" style="padding-block:clamp(40px,6vw,88px)"><div class="wrap hero-grid">
 <div class="hero-copy">
@@ -65,8 +65,8 @@ def hero():
 <img class="pimg" data-for="electrical" data-fb="assets/img/profile.webp" src="assets/img/profile-electrical.webp" alt="Portrait photograph, Electrical view" width="800" height="1000" decoding="async" hidden><img class="pimg" data-for="forensics" data-fb="assets/img/profile.webp" src="assets/img/profile-forensics.webp" alt="Portrait photograph, Forensics view" width="800" height="1000" decoding="async" hidden><img class="pimg" data-for="soc" data-fb="assets/img/profile.webp" src="assets/img/profile-soc.webp" alt="Portrait photograph, SOC view" width="800" height="1000" decoding="async" hidden></div>
 <i class="cm a"></i><i class="cm b"></i><i class="cm c"></i><i class="cm d"></i>
 <span class="tag am" data-for="forensics" style="left:6%;top:4%">Digital forensics</span><span class="tag te" data-for="forensics" style="right:6%;bottom:4%">MSc graduate</span>
-<span class="tag am" data-for="soc" style="left:6%;top:4%">SOC analyst candidate</span><span class="tag te" data-for="soc" style="right:6%;bottom:4%">Threat &amp; vulnerability</span>
-<span class="tag am" data-for="electrical" style="left:6%;top:4%">Electrical engineer</span><span class="tag te" data-for="electrical" style="right:6%;bottom:4%">High voltage</span>
+<span class="tag am" data-for="soc" style="left:6%;top:4%">SOC analyst</span><span class="tag te" data-for="soc" style="right:6%;bottom:4%">Threat &amp; vulnerability</span>
+<span class="tag am" data-for="electrical" style="left:6%;top:4%">Safety compliance</span><span class="tag te" data-for="electrical" style="right:6%;bottom:4%">Fault diagnosis</span>
 </div></div></div></section>'''
 
 def intro():
@@ -184,7 +184,6 @@ def about():
         + cell("soc", "Project domains", ["Malware triage", "Email analysis", "Patch management with Ansible", "ATT&amp;CK mapping"])
         + cell("electrical", "Areas of strength", ["High-voltage transmission", "Fault diagnosis and repair", "Installations and wiring", "Technical reports"])
         + cell("electrical", "Memberships", ["Nigerian Society of Engineers (NSE)", "International Association of Engineers (IAENG)"])
-        + '<div><h4>Academic background</h4><ul><li>MSc Digital Forensics and Cyber Investigations, Teesside University (2024 – 2026, Merit)</li><li>BEng Electrical/Electronics, Afe Babalola University (2017 – 2022)</li></ul></div>'
         + '<div><h4>Location</h4><ul><li>UK</li></ul></div>')
     acad = ('<p data-for="forensics soc">The case studies here were completed as academic or training work. They are presented as research and assessment exercises with simulated scenarios.</p>')
     return f'''<section class="alt" id="about" data-fold aria-labelledby="ab-h"><div class="wrap"><div class="sec-head"><span class="label t">About</span><h2 id="ab-h">{D("forensics", "How digital activities leave traces.", "span")}{D("soc", "Evidence first, then the call.", "span")}{D("electrical", "Engineering that keeps the lights on.", "span")}</h2></div>
@@ -299,4 +298,4 @@ def contact():
 
 
 def home_body():
-    return hero() + intro() + projects() + competencies() + method() + about() + skills() + contact()
+    return hero() + intro() + projects() + competencies() + method() + about() + skills()

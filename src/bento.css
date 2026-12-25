@@ -346,7 +346,7 @@ footer.site .wrap{padding-left:clamp(22px,4vw,44px);padding-right:clamp(22px,4vw
 
 /* case pages: back button, no footer */
 .backbar{padding-top:14px;padding-bottom:0}
-.backbar.top{max-width:var(--maxw);padding-left:0;padding-right:0;margin-top:6px}
+.backbar.top{margin-top:6px}
 .backbar.bottom{margin:8px auto 0;padding-bottom:max(40px,env(safe-area-inset-bottom,0px))}
 .backbtn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 22px 0 16px;border-radius:99px;background:var(--card);color:var(--fg);box-shadow:var(--shadow);text-decoration:none;font:700 14px/1.2 var(--f-body);transition:.2s}
 .backbtn:hover{background:var(--teal);color:var(--on-accent);transform:translateX(-3px)}
@@ -354,3 +354,26 @@ footer.site .wrap{padding-left:clamp(22px,4vw,44px);padding-right:clamp(22px,4vw
 @media(max-width:560px){.backbtn{width:100%;justify-content:center}}
 
 .rr:not(.ready) .dr-tab,.rr:not(.ready) .dr-back{transition:none}
+
+/* footer holds the contact call to action */
+.foot-cta{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:28px 56px;align-items:end;padding-bottom:clamp(24px,3.5vw,40px);margin-bottom:clamp(24px,3.5vw,40px);border-bottom:1px solid var(--line)}
+.foot-cta h2{margin:0;font-size:clamp(28px,3.6vw,48px);line-height:1.05;letter-spacing:-.04em;max-width:19ch;text-wrap:balance}
+.foot-cta dl{margin:0;min-width:0}
+.foot-cta dl>div{display:grid;grid-template-columns:84px minmax(0,1fr);gap:12px;padding:13px 0;border-top:1px solid var(--line);align-items:baseline}
+.foot-cta dl>div:first-child{border-top:0;padding-top:0}
+.foot-cta dt{font:700 12px/1.4 var(--f-body);letter-spacing:.1em;text-transform:uppercase;color:var(--fg2)}
+.foot-cta dd{margin:0;min-width:0;overflow-wrap:anywhere;font:600 16px/1.5 var(--f-body)}
+.foot-cta dd a{color:var(--teal);text-decoration:none;display:inline-flex;align-items:center;min-height:32px}
+.foot-cta dd a:hover{text-decoration:underline;color:var(--link-h)}
+@media(max-width:900px){.foot-cta{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.foot-cta dl>div{grid-template-columns:minmax(0,1fr);gap:2px}.foot-cta dd a{min-height:44px}}
+.foot{grid-template-columns:repeat(12,minmax(0,1fr))}
+.foot .about-f{grid-column:1/8}
+.foot .col,.foot .col:nth-child(2){grid-column:8/-1}
+@media(max-width:900px){.foot .about-f,.foot .col,.foot .col:nth-child(2){grid-column:1/-1}}
+
+/* project pages: keep every container inside the page gutters */
+.cs-hero{padding-left:var(--gut);padding-right:var(--gutr)}
+.cs-hero>.wrap{width:100%;max-width:var(--maxw);margin-left:auto;margin-right:auto}
+.backbar{padding-left:var(--gut);padding-right:var(--gutr)}
+.backbar.top{margin-top:6px;max-width:calc(var(--maxw) + var(--gut) + var(--gutr))}

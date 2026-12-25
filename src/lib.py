@@ -191,13 +191,19 @@ def case_page(slug, title, short, desc, eyebrow, sub, badges, hero_html, section
     for i, (sid, stitle, shtml) in enumerate(sections):
         secs += (f'<section class="cs-sec" id="{sid}" aria-labelledby="{sid}-h"><header><span class="label t">{i + 1:02d}</span>'
                  f'<h2 id="{sid}-h">{stitle}</h2></header>{shtml}</section>')
-    G = GROUPS[role]; prev = G[(idx - 1) % len(G)]; nxt = G[(idx + 1) % len(G)]
+    G = GROUPS[role]; prev = G[idx - 1] if idx > 0 else None; nxt = G[idx + 1] if idx + 1 < len(G) else None
+    what = "projects" if role == "soc" else "investigations"
+    end_link = f'<a class="end" href="index.html#investigations"><span class="label">{{lab}}</span><b>Go back to all {what}</b></a>'
+    prev_html = (f'<a href="{prev[0]}"><span class="label">&larr; Previous {"project" if role == "soc" else "investigation"}</span><b>{prev[1]}</b></a>' if prev
+                 else end_link.replace("{lab}", f"&larr; This is the first {'project' if role == 'soc' else 'investigation'}"))
+    next_html = (f'<a href="{nxt[0]}"><span class="label">Next {"project" if role == "soc" else "investigation"} &rarr;</span><b>{nxt[1]}</b></a>' if nxt
+                 else end_link.replace("{lab}", f"You have reached the end &rarr;"))
     back = lambda c: f'<div class="wrap backbar {c}"><a class="backbtn" href="index.html#investigations"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>Back to all {"projects" if role == "soc" else "investigations"}</a></div>'
     body = f'''<div data-pagerole="{role}"></div>{back("top")}<div class="cs-hero"><div class="wrap">
 <div class="crumbs label"><a href="index.html#investigations">{"Projects" if role == "soc" else "Investigations"}</a><span>/</span><span class="a">{eyebrow}</span></div>
 <div class="cs-hero-grid"><div><h1>{title}</h1><p class="sub">{sub}</p><div class="badge-row">{badges}</div></div><div>{hero_html}</div></div>
 </div></div>
 <div class="wrap cs"><div>{secs}
-<nav class="next" aria-label="Case study navigation"><a href="{prev[0]}"><span class="label">&larr; Previous investigation</span><b>{prev[1]}</b></a><a href="{nxt[0]}"><span class="label">Next investigation &rarr;</span><b>{nxt[1]}</b></a></nav>
+<nav class="next" aria-label="Case study navigation">{prev_html}{next_html}</nav>
 </div></div>{back("bottom")}'''
     return slug, short, desc, body

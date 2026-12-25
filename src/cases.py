@@ -89,15 +89,6 @@ def alexa():
                  ("alexa-echoshow-connectivity-over-time", "Exhibit ALX-06 · Connectivity", "Echo Show device connectivity state over time: OK and UNREACHABLE events by date.", "Stacked bars of Echo Show connectivity OK and UNREACHABLE events by date"),
                  ("alexa-temperature-readings", "Exhibit ALX-07 · Sensor", "1,025 Echo Dot temperature readings with the mean marked.", "Line chart of Echo Dot temperature readings with a mean of 21.3 degrees Celsius")], True)
       + '<div class="note-box"><b>Open check</b>The category bars in the utterance figure add up to 77, matching the hour-of-day bars, while the written report quotes 110 utterances. The figure is shown as originally produced, and the totals should be reconciled before publication.</div>'))
-    S.append(("gallery", "Visual evidence gallery",
-      '<p>Original project images, shown at their source resolution. Select an image to enlarge it. Identifiers have been removed or cropped.</p>'
-      + gallery([("alexa-echo-devices", "Exhibit ALX-01", "Project photograph of the two devices.", "Project photograph of an Amazon Echo Dot and an Echo Show"),
-                 ("alexa-sar-request-steps", "Exhibit ALX-02", "Requesting the data from the Amazon app.", "Phone screens showing the Amazon data request steps"),
-                 ("alexa-axiom-evidence-view", "Exhibit ALX-03", "AXIOM evidence view of the archive.", "Magnet AXIOM evidence view of the Echo archive"),
-                 ("alexa-utterance-categories-hours", "Exhibit ALX-04", "Utterance analysis.", "Charts of voice utterance categories and hours of day"),
-                 ("alexa-echoshow-connectivity-over-time", "Exhibit ALX-06", "Echo Show connectivity over time.", "Stacked bars of Echo Show connectivity events by date"),
-                 ("alexa-artefact-availability", "Exhibit ALX-05", "Device comparison.", "Chart comparing artefact availability across the two devices"),
-                 ("alexa-temperature-readings", "Exhibit ALX-07", "Temperature readings.", "Line chart of temperature sensor readings")])))
     S.append(("limits", "Limitations and challenges",
       findings([("lim", "<strong>Limited data scope.</strong> One account and two devices limit how far results generalise."),
                 ("lim", "<strong>No hash verification.</strong> The SAR process offers no independent source to verify against, which limits formal chain of custody."),
@@ -154,9 +145,6 @@ def raid():
       ("conf", "<strong>Manual validation.</strong> Key artefacts were inspected in raw hexadecimal data and internal file structures."),
       ("int", "<strong>Report conclusion.</strong> The report concludes that the artefacts link the account holder to the sale. This portfolio reads the artefacts as consistent with that, within an academic scenario.")])
       + '<p style="margin-top:18px">Credentials and password material recovered in the exercise are deliberately not reproduced here.</p>'))
-    S.append(("gallery", "Visual evidence gallery", '<p>The screenshots in this report are small, so only the legible ones are shown, at source resolution.</p>' + gallery([
-      ("raid-xways-reconstruction", "Exhibit RDW-01", "X-Ways during image creation.", "X-Ways Forensics window with a progress dialog"),
-      ("raid-timestamp-conversion", "Exhibit RDW-02", "Timestamp conversion.", "Timestamp conversion tool window")])))
     S.append(("limits", "Limitations and challenges", findings([
       ("lim", "<strong>Attribution.</strong> Artefacts tie files to an account. Tying them to a named person needs more corroboration than registry data alone."),
       ("lim", "<strong>Wording.</strong> The source report calls its evidence conclusive. Evidence strength depends on the whole record, so this page treats the report's wording as its own conclusion."),
@@ -201,8 +189,8 @@ def snap():
                   ("rec", "<strong>Messages.</strong> 26 conversation rows in the database view, matching the message artefact. The report notes signs of deleted messages."),
                   ("conf", "<strong>Integrity.</strong> Hash values at the start and end matched on both devices."),
                   ("int", "<strong>Report interpretation.</strong> The report reads the iOS result as showing that iOS is harder to extract Snapchat data from. This is a reading of one comparison, not a general rule.")])))
-    S.append(("gallery", "Visual evidence gallery", '<p>The original screenshots in this report contain account names, emails and device identifiers, so only a cropped example is shown.</p>' + gallery([("snap-cellebrite-database-view", "Exhibit SNP-01", "Database view.", "Cellebrite Physical Analyzer database view")], True)))
-    S.append(("limits", "Limitations and challenges", findings([("lim", "<strong>Not all data could be extracted.</strong> The report states that not every item can be recovered with Cellebrite."),
+    S.append(("limits", "Limitations and challenges", findings([("lim", "<strong>Screenshots are cropped.</strong> The original screenshots contain account names, emails and device identifiers, so only a cropped example is shown."),
+        ("lim", "<strong>Not all data could be extracted.</strong> The report states that not every item can be recovered with Cellebrite."),
         ("lim", "<strong>Platform differences.</strong> Snapchat-specific stores appeared on Android and not on iOS, so the two results are not like for like."),
         ("lim", "<strong>Extraction type.</strong> Both extractions were of the legacy type."),
         ("lim", "<strong>Unreported categories.</strong> Location, browser, settings and cloud areas were examined but no results are documented.")])))
@@ -246,9 +234,8 @@ def ucb():
       ("rec", "<strong>Storage location.</strong> Data was found under AppData\\Local\\UC Browser\\User Data_*, which gives a target for future extraction."),
       ("hyp", "<strong>An advert-style site.</strong> One entry, uc123.com, may be the site opened in incognito mode. The report does not confirm this.")])
       + table(["Artefact", "Confirmed visit?", "Reading"], [["History row for a visited site", ("Yes", "y"), "User-initiated, matches the script"], ["Search hit in unallocated space", ("Residual", "p"), "Shows earlier activity, source file unknown"], ["Cookie record", ("Residual", "p"), "Shows a site set a cookie"], ["Potential browser activity (323)", ("No", "n"), "Not shown to be a visit in this VM"]])))
-    S.append(("gallery", "Visual evidence gallery", '<p>Source screenshots are small, so only legible ones are shown, at source size. Select to enlarge.</p>' + gallery([
-      ("uc-vm-hardware", "Exhibit UCB-01", "VirtualBox hardware step.", "VirtualBox hardware dialog"), ("uc-axiom-search-results", "Exhibit UCB-02", "AXIOM search results.", "Magnet AXIOM search results"), ("uc-sqlite-cookies-table", "Exhibit UCB-03", "SQLite table view.", "DB Browser for SQLite table view")])))
     S.append(("limits", "Limitations and challenges", findings([
+      ("lim", "<strong>Source screenshots are small.</strong> Only the legible ones are shown, at source size."),
       ("lim", "<strong>No embedded video.</strong> UC Browser could not play embedded YouTube video here, so live video could not be tested."),
       ("lim", "<strong>Encrypted files.</strong> Cookies, bookmarks and login data were encrypted in the History database folder."),
       ("lim", "<strong>Password hashes.</strong> Some were found in AXIOM, and attempts to decrypt them failed."),

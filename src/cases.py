@@ -84,17 +84,18 @@ def alexa():
       + '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:20px">'
       + panel("Connectivity events", "Echo Dot", svgs.alexa_conn(), "60 OK entries and 67 UNREACHABLE out of 127.")
       + panel("Data category breakdown", "Magnet AXIOM", svgs.alexa_axiom(), "844 items, drawn to scale.") + '</div>'
-      + gallery([("alexa-utterance-analysis", "Exhibit ALX-04 · Speech analysis", "Voice utterance categories and hours of day (UTC) from the Colab analysis.", "Bar charts of Echo Dot voice utterance categories and utterances by hour of day"),
+      + gallery([("alexa-utterance-categories-hours", "Exhibit ALX-04 · Speech analysis", "Voice utterance categories and utterances by hour of day (UTC) from the Colab analysis.", "Bar charts of voice utterance categories and utterances by hour of day"),
                  ("alexa-artefact-availability", "Exhibit ALX-05 · Device comparison", "Artefact availability for Echo Show and Echo Dot.", "Bar chart comparing which artefact types are present on the Echo Show and the Echo Dot"),
-                 ("alexa-connectivity-state", "Exhibit ALX-06 · Connectivity", "Device connectivity state over time, as captioned in the dissertation.", "Stacked bars of connectivity OK and UNREACHABLE events by date"),
+                 ("alexa-echoshow-connectivity-over-time", "Exhibit ALX-06 · Connectivity", "Echo Show device connectivity state over time: OK and UNREACHABLE events by date.", "Stacked bars of Echo Show connectivity OK and UNREACHABLE events by date"),
                  ("alexa-temperature-readings", "Exhibit ALX-07 · Sensor", "1,025 Echo Dot temperature readings with the mean marked.", "Line chart of Echo Dot temperature readings with a mean of 21.3 degrees Celsius")], True)
-      + '<div class="note-box"><b>Open check</b>The category bars in the source utterance figure add up to 70, while the text reports 110 utterances. The figure is shown as originally produced, and the total should be reconciled before publication.</div>'))
+      + '<div class="note-box"><b>Open check</b>The category bars in the utterance figure add up to 77, matching the hour-of-day bars, while the written report quotes 110 utterances. The figure is shown as originally produced, and the totals should be reconciled before publication.</div>'))
     S.append(("gallery", "Visual evidence gallery",
       '<p>Original project images, shown at their source resolution. Select an image to enlarge it. Identifiers have been removed or cropped.</p>'
       + gallery([("alexa-echo-devices", "Exhibit ALX-01", "Project photograph of the two devices.", "Project photograph of an Amazon Echo Dot and an Echo Show"),
                  ("alexa-sar-request-steps", "Exhibit ALX-02", "Requesting the data from the Amazon app.", "Phone screens showing the Amazon data request steps"),
                  ("alexa-axiom-evidence-view", "Exhibit ALX-03", "AXIOM evidence view of the archive.", "Magnet AXIOM evidence view of the Echo archive"),
-                 ("alexa-utterance-analysis", "Exhibit ALX-04", "Utterance analysis.", "Charts of Echo Dot voice utterances"),
+                 ("alexa-utterance-categories-hours", "Exhibit ALX-04", "Utterance analysis.", "Charts of voice utterance categories and hours of day"),
+                 ("alexa-echoshow-connectivity-over-time", "Exhibit ALX-06", "Echo Show connectivity over time.", "Stacked bars of Echo Show connectivity events by date"),
                  ("alexa-artefact-availability", "Exhibit ALX-05", "Device comparison.", "Chart comparing artefact availability across the two devices"),
                  ("alexa-temperature-readings", "Exhibit ALX-07", "Temperature readings.", "Line chart of temperature sensor readings")])))
     S.append(("limits", "Limitations and challenges",

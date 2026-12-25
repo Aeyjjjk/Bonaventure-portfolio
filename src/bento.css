@@ -377,3 +377,4 @@ footer.site .wrap{padding-left:clamp(22px,4vw,44px);padding-right:clamp(22px,4vw
 .cs-hero>.wrap{width:100%;max-width:var(--maxw);margin-left:auto;margin-right:auto}
 .backbar{padding-left:var(--gut);padding-right:var(--gutr)}
 .backbar.top{margin-top:6px;max-width:calc(var(--maxw) + var(--gut) + var(--gutr))}
+.card[hidden]{display:none!important}

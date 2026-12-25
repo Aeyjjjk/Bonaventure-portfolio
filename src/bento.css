@@ -272,7 +272,7 @@ footer.site .wrap{background:var(--card);border-radius:var(--r);padding:clamp(24
 .cs{display:block;padding-top:24px}
 .cs-sec>header{border-top:0;padding-top:0}
 .cs-sec>header .label{background:var(--tint);color:var(--teal);padding:7px 12px;border-radius:99px}
-.cs-sec{scroll-margin-top:100px}
+.cs-sec{scroll-margin-top:0}
 .kv,.stats,.findlist,.tbl,.dvs,.flow,.next,.legend,details.x,.panel,.shot,.hero-shot,.takeaway,.note-box,pre.code{border-radius:var(--r2);overflow:hidden}
 .kv,.stats,.findlist,.tbl,.dvs,.flow,.next,.legend,details.x,.panel,.shot,.hero-shot{border-color:var(--line)}
 .kv{background:var(--card)}

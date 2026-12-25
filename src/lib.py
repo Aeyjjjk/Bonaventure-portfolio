@@ -115,17 +115,28 @@ def head_meta(title, desc, page, og="assets/img/og.png"):
             f'<meta property="og:url" content="{DOMAIN}/{page}"><meta name="twitter:card" content="summary_large_image">'
             f'<link rel="canonical" href="{DOMAIN}/{page}"><meta name="theme-color" content="#F1F2FF">')
 
-def full_page(title, desc, page, body, prefix="index.html", with_footer=True):
+
+def early(role=None):
+    """Runs before the page paints: applies the saved theme, role and drawer state so nothing swaps or slides after load."""
+    fixed = f'"{role}"' if role else 'null'
+    return ("<script>(function(){try{var d=document.documentElement,g=function(k){var v=null;try{v=localStorage.getItem('pf-'+k)}catch(e){}"
+            "if(v)return v;try{var m=(window.name||'').match(new RegExp('pf-'+k+'=([a-z]+)'));return m?m[1]:null}catch(e){return null}};"
+            f"var r={fixed}||g('role')||'soc';if(['soc','forensics','electrical'].indexOf(r)<0)r='soc';"
+            "var t=g('theme')==='dark'?'dark':'light';d.setAttribute('data-theme',t);d.setAttribute('data-role',r);"
+            "var rr=document.querySelector('.rr');if(rr){rr.setAttribute('data-role',r);if(innerWidth>=1100&&g('drawer')!=='closed')rr.className+=' dr-open';}"
+            "}catch(e){}})();</script>")
+
+def full_page(title, desc, page, body, prefix="index.html", with_footer=True, role=None):
     """A complete HTML document (used for case studies and the hosted index)."""
     return (f'<!doctype html>\n<html lang="en"><head><meta charset="utf-8">'
             f'<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">\n'
             f'{head_meta(title, desc, page)}\n{FONTS}\n<style>{CSS}</style></head><body>\n'
-            f'<div class="rr" data-role="soc">{DRAWER}<div class="pg">{nav(prefix)}<main id="main">{body}</main>{footer(prefix) if with_footer else ""}</div></div>\n<script>{JS}\n{YEAR_JS}</script></body></html>')
+            f'<div class="rr" data-role="soc">{early(role)}{DRAWER}<div class="pg">{nav(prefix)}<main id="main">{body}</main>{footer(prefix) if with_footer else ""}</div></div>\n<script>{JS}\n{YEAR_JS}</script></body></html>')
 
 def fragment_page(title, desc, page, body):
     """The artifact host wraps this in its own skeleton, so no html/head/body tags."""
     return (f'{head_meta(title, desc, page)}\n<meta name="claude:viewport-fit-sides" content="cover">\n{FONTS}\n'
-            f'<style>{CSS}</style>\n<div class="rr" data-role="soc">{DRAWER}<div class="pg">{nav("")}<main id="main">{body}</main>{footer("")}</div></div>\n<script>{JS}\n{YEAR_JS}</script>')
+            f'<style>{CSS}</style>\n<div class="rr" data-role="soc">{early()}{DRAWER}<div class="pg">{nav("")}<main id="main">{body}</main>{footer("")}</div></div>\n<script>{JS}\n{YEAR_JS}</script>')
 
 # ---------- case-study helpers ----------
 def shot(img, label, cap, alt, w=None):

@@ -193,6 +193,31 @@ if(folds.length){
     if(a)jump(a.getAttribute('href').slice(1));
   });
   if(location.hash)jump(location.hash.slice(1));
+  /* a refresh returns to the same section: the browser's own restore is unreliable because sections above are collapsed at load */
+  var PS={get:function(){var v=null;try{v=sessionStorage.getItem('pf-pos');}catch(e){}
+      if(v)return v;try{var m=(window.name||'').match(/pf-pos=([\d_-]+)/);return m?m[1]:null;}catch(e){return null;}},
+    set:function(v){try{sessionStorage.setItem('pf-pos',v);}catch(e){}
+      try{window.name=(window.name||'').replace(/pf-pos=[\d_-]+;?/,'')+'pf-pos='+v+';';}catch(e){}}};
+  var psecs=$$('#main > section'),pt=0;
+  try{history.scrollRestoration='manual';}catch(e){}
+  addEventListener('scroll',function(){if(pt)return;pt=setTimeout(function(){pt=0;var cur=0,off=0;
+    psecs.forEach(function(s,i){var t=s.getBoundingClientRect().top;if(t<=150){cur=i;off=Math.round(-t);}});
+    if(cur===0)off=0;
+    PS.set(cur+'_'+off);},180);},{passive:true});
+  var navT='';try{navT=(performance.getEntriesByType('navigation')[0]||{}).type||'';}catch(e){}
+  if(!location.hash&&(navT==='reload'||navT==='back_forward')){
+    var sv=PS.get();if(sv){var pp=sv.split('_'),sc=psecs[+pp[0]];
+      if(sc&&+pp[0]>0){
+        hold=true;sc.classList.add('noanim');setFold(sc,true);sc.setAttribute('data-manual','1');if(fo)fo.unobserve(sc);
+        scrollTo({top:Math.max(0,sc.getBoundingClientRect().top+scrollY+(+pp[1]||0)),behavior:'instant'});
+        setTimeout(function(){sc.classList.remove('noanim');},80);
+        var pend=[sc];
+        folds.forEach(function(s){if(s===sc||s.classList.contains('open'))return;var t=s.getBoundingClientRect().top;
+          if(t>0&&t<innerHeight*0.7){s.classList.add('noanim');setFold(s,true);if(fo)fo.unobserve(s);pend.push(s);}});
+        setTimeout(function(){pend.forEach(function(s){s.classList.remove('noanim');});},80);
+        clearTimeout(ht);ht=setTimeout(function(){hold=false;if(fo)folds.forEach(function(s){if(!s.classList.contains('open')){fo.unobserve(s);fo.observe(s);}});},900);
+      }}
+  }
 }
 
 /* section drawer: built from the headings visible in the current role view */
@@ -318,4 +343,5 @@ if(dfoot&&allf.length){
     setTimeout(function(){dcur=-1;buildDrawer();},120);
   });
 }
+requestAnimationFrame(function(){requestAnimationFrame(function(){if(root)root.classList.add('ready');});});
 })();

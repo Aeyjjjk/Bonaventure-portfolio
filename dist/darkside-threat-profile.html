@@ -543,14 +543,17 @@ section{padding-block:clamp(48px,6vw,88px)}
 /* ---------- drawer layout ---------- */
 .pg{min-width:0}
 @media(min-width:1100px){
-  .rr{padding-left:0;transition:padding-left .3s cubic-bezier(.2,.7,.2,1)}
+  .rr{padding-left:0}
+  .rr.ready{transition:padding-left .3s cubic-bezier(.2,.7,.2,1)}
   .rr.dr-open{padding-left:var(--dw)}
 }
 .drawer{position:fixed;z-index:80;left:0;top:0;bottom:0;width:var(--dw);max-width:86vw;display:flex;flex-direction:column;
   padding:max(18px,env(safe-area-inset-top,0px)) 14px max(14px,env(safe-area-inset-bottom,0px)) max(14px,env(safe-area-inset-left,0px));
   background:var(--card);border-right:1px solid var(--line);box-shadow:var(--shadow);
-  transform:translateX(-105%);visibility:hidden;transition:transform .3s cubic-bezier(.2,.7,.2,1),visibility 0s .3s;overflow:hidden}
-.dr-open .drawer{transform:none;visibility:visible;transition:transform .3s cubic-bezier(.2,.7,.2,1),visibility 0s}
+  transform:translateX(-105%);visibility:hidden;overflow:hidden}
+.rr.ready .drawer{transition:transform .3s cubic-bezier(.2,.7,.2,1),visibility 0s .3s}
+.dr-open .drawer{transform:none;visibility:visible}
+.rr.ready.dr-open .drawer{transition:transform .3s cubic-bezier(.2,.7,.2,1),visibility 0s}
 .dr-top{display:flex;align-items:center;justify-content:space-between;padding:4px 6px 14px}
 .dr-top b{font:700 12px/1 var(--f-body);letter-spacing:.14em;text-transform:uppercase;color:var(--fg2)}
 .dr-close{width:38px;height:38px;border-radius:50%;border:0;background:var(--tint);color:var(--teal);display:grid;place-items:center;cursor:pointer}
@@ -826,10 +829,12 @@ footer.site .wrap{padding-left:clamp(22px,4vw,44px);padding-right:clamp(22px,4vw
 .backbtn svg{flex:none}
 @media(max-width:560px){.backbtn{width:100%;justify-content:center}}
 
+.rr:not(.ready) .dr-tab,.rr:not(.ready) .dr-back{transition:none}
+
 header.site{top:env(safe-area-inset-top,0px)}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:70;background:var(--bg)}
 </style></head><body>
-<div class="rr" data-role="soc"><aside class="drawer" id="drawer" aria-label="Page sections" tabindex="-1"><div class="dr-top"><b>On this page</b><button type="button" class="dr-close" aria-label="Hide the drawer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button></div><div class="dr-role"><span class="dr-k">Viewing as</span><div class="rs rs-drawer" role="group" aria-label="Choose a profile view"><button type="button" data-role-btn="soc" aria-pressed="true"><span class="l">SOC Analyst</span><span class="s">SOC</span></button><button type="button" data-role-btn="forensics" aria-pressed="false"><span class="l">Digital Forensics</span><span class="s">Forensics</span></button><button type="button" data-role-btn="electrical" aria-pressed="false"><span class="l">Electrician</span><span class="s">Electrician</span></button></div></div><nav class="dr-nav" aria-label="Sections of this page"></nav><div class="dr-foot"><a href="mailto:ogbonna1.ugwuja@gmail.com">ogbonna1.ugwuja@gmail.com</a></div></aside><div class="dr-back" aria-hidden="true"></div><button type="button" class="dr-tab" aria-controls="drawer" aria-expanded="false" aria-label="Open the section drawer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button><div class="pg"><a class="skip" href="#main">Skip to content</a><div class="progress" aria-hidden="true"></div>
+<div class="rr" data-role="soc"><script>(function(){try{var d=document.documentElement,g=function(k){var v=null;try{v=localStorage.getItem('pf-'+k)}catch(e){}if(v)return v;try{var m=(window.name||'').match(new RegExp('pf-'+k+'=([a-z]+)'));return m?m[1]:null}catch(e){return null}};var r="soc"||g('role')||'soc';if(['soc','forensics','electrical'].indexOf(r)<0)r='soc';var t=g('theme')==='dark'?'dark':'light';d.setAttribute('data-theme',t);d.setAttribute('data-role',r);var rr=document.querySelector('.rr');if(rr){rr.setAttribute('data-role',r);if(innerWidth>=1100&&g('drawer')!=='closed')rr.className+=' dr-open';}}catch(e){}})();</script><aside class="drawer" id="drawer" aria-label="Page sections" tabindex="-1"><div class="dr-top"><b>On this page</b><button type="button" class="dr-close" aria-label="Hide the drawer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button></div><div class="dr-role"><span class="dr-k">Viewing as</span><div class="rs rs-drawer" role="group" aria-label="Choose a profile view"><button type="button" data-role-btn="soc" aria-pressed="true"><span class="l">SOC Analyst</span><span class="s">SOC</span></button><button type="button" data-role-btn="forensics" aria-pressed="false"><span class="l">Digital Forensics</span><span class="s">Forensics</span></button><button type="button" data-role-btn="electrical" aria-pressed="false"><span class="l">Electrician</span><span class="s">Electrician</span></button></div></div><nav class="dr-nav" aria-label="Sections of this page"></nav><div class="dr-foot"><a href="mailto:ogbonna1.ugwuja@gmail.com">ogbonna1.ugwuja@gmail.com</a></div></aside><div class="dr-back" aria-hidden="true"></div><button type="button" class="dr-tab" aria-controls="drawer" aria-expanded="false" aria-label="Open the section drawer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button><div class="pg"><a class="skip" href="#main">Skip to content</a><div class="progress" aria-hidden="true"></div>
 <header class="site"><div class="nav">
 <button class="menu-btn" type="button" aria-expanded="false" aria-controls="drawer" aria-label="Show or hide the section drawer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h16"/></svg></button>
 <a class="brand" href="index.html#top" aria-label="Bonaventure Ugwuja Ogbonna, home"><b>Bonaventure Ugwuja Ogbonna</b><i>Portfolio</i></a>
@@ -1050,6 +1055,31 @@ if(folds.length){
     if(a)jump(a.getAttribute('href').slice(1));
   });
   if(location.hash)jump(location.hash.slice(1));
+  /* a refresh returns to the same section: the browser's own restore is unreliable because sections above are collapsed at load */
+  var PS={get:function(){var v=null;try{v=sessionStorage.getItem('pf-pos');}catch(e){}
+      if(v)return v;try{var m=(window.name||'').match(/pf-pos=([\d_-]+)/);return m?m[1]:null;}catch(e){return null;}},
+    set:function(v){try{sessionStorage.setItem('pf-pos',v);}catch(e){}
+      try{window.name=(window.name||'').replace(/pf-pos=[\d_-]+;?/,'')+'pf-pos='+v+';';}catch(e){}}};
+  var psecs=$$('#main > section'),pt=0;
+  try{history.scrollRestoration='manual';}catch(e){}
+  addEventListener('scroll',function(){if(pt)return;pt=setTimeout(function(){pt=0;var cur=0,off=0;
+    psecs.forEach(function(s,i){var t=s.getBoundingClientRect().top;if(t<=150){cur=i;off=Math.round(-t);}});
+    if(cur===0)off=0;
+    PS.set(cur+'_'+off);},180);},{passive:true});
+  var navT='';try{navT=(performance.getEntriesByType('navigation')[0]||{}).type||'';}catch(e){}
+  if(!location.hash&&(navT==='reload'||navT==='back_forward')){
+    var sv=PS.get();if(sv){var pp=sv.split('_'),sc=psecs[+pp[0]];
+      if(sc&&+pp[0]>0){
+        hold=true;sc.classList.add('noanim');setFold(sc,true);sc.setAttribute('data-manual','1');if(fo)fo.unobserve(sc);
+        scrollTo({top:Math.max(0,sc.getBoundingClientRect().top+scrollY+(+pp[1]||0)),behavior:'instant'});
+        setTimeout(function(){sc.classList.remove('noanim');},80);
+        var pend=[sc];
+        folds.forEach(function(s){if(s===sc||s.classList.contains('open'))return;var t=s.getBoundingClientRect().top;
+          if(t>0&&t<innerHeight*0.7){s.classList.add('noanim');setFold(s,true);if(fo)fo.unobserve(s);pend.push(s);}});
+        setTimeout(function(){pend.forEach(function(s){s.classList.remove('noanim');});},80);
+        clearTimeout(ht);ht=setTimeout(function(){hold=false;if(fo)folds.forEach(function(s){if(!s.classList.contains('open')){fo.unobserve(s);fo.observe(s);}});},900);
+      }}
+  }
 }
 
 /* section drawer: built from the headings visible in the current role view */
@@ -1175,6 +1205,7 @@ if(dfoot&&allf.length){
     setTimeout(function(){dcur=-1;buildDrawer();},120);
   });
 }
+requestAnimationFrame(function(){requestAnimationFrame(function(){if(root)root.classList.add('ready');});});
 })();
 
 document.querySelectorAll('.yr').forEach(function(e){e.textContent=new Date().getFullYear()});</script></body></html>
